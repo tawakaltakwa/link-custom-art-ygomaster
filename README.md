@@ -1,5 +1,5 @@
 # Deskripsi
-Custom Art Cards untuk [YgoMaster](https://github.com/pixeltris/YgoMaster). Custom Art Cards milikmu (buatanmu sendiri atau asset hasil download dari web) menggunakan nama file berdasarkan ID kartu cetak, sedangkan YgoMaster menggunakan ID tersendiri sesuai Master Duel. Script ini membuat salinan gambar dan/atau symbolik link dengan mengganti nama sesuai dengan ID master duel ke direktori ClientData di YgoMaster. Membutuhkan [cards.cdb](custom/cards.cdb) (direpo ini cards.cdb hasil salinan dari instalasi [KoishiPro](https://koishi.pro/))
+Custom Art Cards untuk [YgoMaster](https://github.com/pixeltris/YgoMaster). Custom Art Cards milikmu (buatanmu sendiri atau asset hasil download dari web) menggunakan nama file berdasarkan ID kartu cetak, sedangkan YgoMaster menggunakan ID tersendiri sesuai Master Duel. Script ini membuat salinan gambar dan/atau symbolik link dengan mengganti nama sesuai dengan ID master duel ke direktori ClientData di YgoMaster.
 
 # Cara Kerja Script
 1. Membaca file gambar dari custom/Kartu (atau custom/kartu).

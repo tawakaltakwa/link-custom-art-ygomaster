@@ -2,7 +2,6 @@
 import os
 import sys
 import shutil
-import sqlite3
 import argparse
 
 def load_ydk_map(ydk_file):
@@ -17,19 +16,6 @@ def load_ydk_map(ydk_file):
                 # passcode -> master duel id
                 mapping[parts[0]] = parts[1]
     return mapping
-
-def load_cdb_names(cdb_file):
-    names = {}
-    if os.path.exists(cdb_file):
-        try:
-            con = sqlite3.connect(cdb_file)
-            cur = con.cursor()
-            for row in cur.execute("SELECT id, name FROM texts"):
-                names[str(row[0])] = row[1]
-            con.close()
-        except Exception as e:
-            print(f"[!] Warning: Gagal membaca database {cdb_file}: {e}")
-    return names
 
 def clean_target(clean_path, dry_run=False):
     """Menghapus seluruh file/symlink custom art di ClientData/Card/Images/Illust/tcg"""
@@ -81,7 +67,6 @@ def main():
     parser.add_argument("--src", default="custom/Kartu", help="Folder sumber custom art (default: custom/Kartu)")
     parser.add_argument("--dst", default="Data/ClientData/Card/Images/Illust/tcg", help="Folder tujuan (default: ClientData/Card/Images/Illust/tcg)")
     parser.add_argument("--ydk", default="Data/YdkIds.txt", help="Path ke YdkIds.txt")
-    parser.add_argument("--cdb", default="custom/cards.cdb", help="Path ke cards.cdb")
     parser.add_argument("--copy", action="store_true", help="Gunakan penyalinan (copy) alih-alih symlink")
     parser.add_argument("--force", action="store_true", help="Timpa file yang sudah ada di folder tujuan")
     parser.add_argument("--dry-run", action="store_true", help="Hanya tampilkan simulasi tanpa membuat/menghapus file")
@@ -103,7 +88,6 @@ def main():
 
     dst_dir = os.path.abspath(args.dst)
     ydk_file = os.path.abspath(args.ydk)
-    cdb_file = os.path.abspath(args.cdb)
 
     if not os.path.isdir(src_dir):
         print(f"[X] Error: Folder sumber tidak ditemukan: {src_dir}")
@@ -118,7 +102,6 @@ def main():
         print("[*] Mode DRY RUN aktif (tidak ada perubahan berkas).")
 
     passcode_to_md = load_ydk_map(ydk_file)
-    cdb_names = load_cdb_names(cdb_file)
 
     processed = 0
     skipped = 0
@@ -132,12 +115,11 @@ def main():
 
         src_path = os.path.join(src_dir, filename)
         
-        # Ambil MD ID dari passcode/cdb ID
+        # Ambil MD ID dari passcode
         md_id = passcode_to_md.get(base)
-        card_name = cdb_names.get(base, "Unknown Card")
 
         if not md_id:
-            print(f"[-] [MISSING] {filename} (Passcode: {base}, '{card_name}') -> Tidak ditemukan di YdkIds.txt!")
+            print(f"[-] [MISSING] {filename} (Passcode: {base}) -> Tidak ditemukan di YdkIds.txt!")
             missing += 1
             continue
 
@@ -146,7 +128,7 @@ def main():
 
         if os.path.lexists(dst_path):
             if not args.force:
-                print(f"[~] [SKIP] {dst_filename} sudah ada di tujuan (dari {filename} / '{card_name}'). Gunakan --force untuk menimpa.")
+                print(f"[~] [SKIP] {dst_filename} sudah ada di tujuan (dari {filename}). Gunakan --force untuk menimpa.")
                 skipped += 1
                 continue
             else:
@@ -157,7 +139,7 @@ def main():
                         shutil.rmtree(dst_path)
 
         action_desc = "COPY" if args.copy else "LINK"
-        print(f"[+] [{action_desc}] {filename} -> {dst_filename} ({card_name})")
+        print(f"[+] [{action_desc}] {filename} -> {dst_filename}")
 
         if not args.dry_run:
             try:
