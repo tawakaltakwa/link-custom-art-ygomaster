@@ -1,10 +1,5 @@
 # Deskripsi
-Custom Art Cards untuk [YgoMaster](https://github.com/pixeltris/YgoMaster). Custom Art Cards milikmu (buatanmu sendiri atau asset hasil download dari web) menggunakan nama file berdasarkan ID kartu cetak, sedangkan YgoMaster menggunakan ID tersendiri sesuai Master Duel. Script ini membuat salinan gambar dan/atau symbolik link dengan mengganti nama sesuai dengan ID master duel ke direktori ClientData di YgoMaster.
-
-# Cara Kerja Script
-1. Membaca file gambar dari custom/Kartu (atau custom/kartu).
-2. Mencocokkan Passcode (nama file .png) dengan Master Duel ID melalui Data/YdkIds.txt.
-3. Membuat symlink (atau opsi copy) dengan md_id ke Data/ClientData/Card/Images/Illust/tcg/<md_id>.png.
+Custom Art Cards untuk [YgoMaster](https://github.com/pixeltris/YgoMaster). Custom Art Cards milikmu (buatanmu sendiri atau asset hasil download dari web) menggunakan nama file berdasarkan ID kartu cetak, sedangkan YgoMaster menggunakan ID tersendiri sesuai Master Duel. Script ini membuat salinan gambar dan/atau symbolik link dengan mengganti nama sesuai dengan ID master duel ke direktori ClientData di YgoMaster melalui Data/YdkIds.txt.
 
 # Penggunaan
 Simpan file [link_custom_art.py](link_custom_art.py) dan folder [custom](custom/) di folder YgoMaster dan Jalankan perintah:
